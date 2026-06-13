@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Задача 3 · Пошаговый план от 0 до 100 человек в комьюнити — Яхтенный чартер по Сейшелам</title>
+<style>
+/* ============================================================
+   Яхтенный чартер по Сейшелам — единая дизайн-система
+   Тема: океан / бирюза / песок (Seychelles)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap');
+
+:root{
+  --navy:#06243d;
+  --navy-2:#0a3357;
+  --navy-3:#0e406b;
+  --teal:#10b6c8;
+  --teal-dark:#0a8a99;
+  --aqua:#5fd3dd;
+  --sand:#f6f1e6;
+  --sand-2:#fdfbf5;
+  --coral:#ff6f5e;
+  --green:#1faa6e;
+  --green-soft:#e6f6ef;
+  --red:#e8554a;
+  --red-soft:#fdecea;
+  --amber:#f0a830;
+  --amber-soft:#fdf2dd;
+  --ink:#12293d;
+  --muted:#5d6f7e;
+  --line:#e4e9ee;
+  --white:#ffffff;
+  --shadow:0 10px 30px rgba(8,40,68,.10);
+  --shadow-sm:0 4px 14px rgba(8,40,68,.08);
+  --radius:18px;
+  --radius-sm:12px;
+  --maxw:1080px;
+  --font:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --display:'Unbounded','Manrope',-apple-system,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--sand);
+  line-height:1.65;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- layout ---------- */
+.container{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{padding:0}
+.block{padding:54px 0}
+.block--tight{padding:34px 0}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(6,36,61,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav__inner{
+  max-width:var(--maxw);margin:0 auto;padding:12px 22px;
+  display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+}
+.nav__brand{
+  font-family:var(--display);font-weight:700;color:#fff;
+  font-size:15px;letter-spacing:.3px;text-decoration:none;
+  display:flex;align-items:center;gap:9px;white-space:nowrap;
+}
+.nav__brand .dot{font-size:18px}
+.nav__links{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.nav__links a{
+  color:#cfe3ee;text-decoration:none;font-weight:600;font-size:13.5px;
+  padding:7px 13px;border-radius:999px;transition:.18s;white-space:nowrap;
+}
+.nav__links a:hover{background:rgba(255,255,255,.10);color:#fff}
+.nav__links a.active{background:var(--teal);color:#03202e}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(1100px 500px at 80% -10%,rgba(95,211,221,.35),transparent 60%),
+    linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 45%,var(--teal-dark) 130%);
+}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='%23f6f1e6' d='M0,40 C240,80 480,0 720,30 C960,60 1200,90 1440,40 L1440,80 L0,80 Z'/%3E%3C/svg%3E") no-repeat center/cover;
+}
+.hero__inner{max-width:var(--maxw);margin:0 auto;padding:70px 22px 96px;position:relative;z-index:2}
+.hero--page .hero__inner{padding:52px 22px 84px}
+.hero__eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  color:#dff3f6;font-weight:700;font-size:12.5px;letter-spacing:.6px;
+  text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:18px;
+}
+.hero h1{
+  font-family:var(--display);font-weight:800;line-height:1.12;
+  font-size:clamp(28px,5vw,52px);letter-spacing:-.5px;margin-bottom:16px;max-width:18ch;
+}
+.hero--page h1{font-size:clamp(26px,4.4vw,42px)}
+.hero p.lead{font-size:clamp(16px,2vw,20px);color:#d2e6f0;max-width:60ch}
+.hero__meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px}
+.hero__meta div{font-size:14px;color:#bcd6e4}
+.hero__meta b{display:block;font-family:var(--display);font-size:22px;color:#fff;font-weight:700}
+
+/* ---------- headings ---------- */
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3vw,30px);letter-spacing:-.3px;margin:0 0 6px}
+h3{font-weight:800;font-size:20px;margin:0 0 6px;letter-spacing:-.2px}
+h4{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.section-head{margin-bottom:26px;max-width:70ch}
+.section-head .kicker{
+  color:var(--teal-dark);font-weight:800;text-transform:uppercase;
+  letter-spacing:1.2px;font-size:12.5px;margin-bottom:8px;
+}
+.section-head p{color:var(--muted);margin-top:6px}
+p{margin:0 0 12px}
+a{color:var(--teal-dark)}
+strong,b{color:var(--ink)}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:7px}
+li::marker{color:var(--teal-dark)}
+
+/* ---------- card ---------- */
+.card{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);
+}
+.card+.card{margin-top:18px}
+.grid{display:grid;gap:18px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+/* ---------- stat ---------- */
+.stat{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:20px;text-align:center;box-shadow:var(--shadow-sm);
+}
+.stat .num{font-family:var(--display);font-size:30px;font-weight:800;color:var(--navy-3);line-height:1}
+.stat .lbl{color:var(--muted);font-size:13.5px;margin-top:8px;font-weight:600}
+
+/* ---------- badges / tags ---------- */
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;
+  padding:4px 11px;border-radius:999px;white-space:nowrap}
+.badge--green{background:var(--green-soft);color:#0d7a4f}
+.badge--red{background:var(--red-soft);color:#c2362c}
+.badge--amber{background:var(--amber-soft);color:#a96f10}
+.badge--teal{background:#e1f6f8;color:var(--teal-dark)}
+.badge--navy{background:#e7eef5;color:var(--navy-3)}
+
+/* ---------- callout ---------- */
+.callout{border-radius:var(--radius-sm);padding:18px 20px;border-left:5px solid;margin:18px 0;
+  background:var(--white);box-shadow:var(--shadow-sm)}
+.callout--win{border-color:var(--green);background:linear-gradient(0deg,var(--green-soft),#fff)}
+.callout--warn{border-color:var(--coral);background:linear-gradient(0deg,var(--red-soft),#fff)}
+.callout--info{border-color:var(--teal);background:linear-gradient(0deg,#e8f7f9,#fff)}
+.callout--key{border-color:var(--amber);background:linear-gradient(0deg,var(--amber-soft),#fff)}
+.callout .ttl{font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14.5px;min-width:560px}
+thead th{
+  background:var(--navy);color:#eaf4f8;text-align:left;font-weight:700;
+  padding:13px 15px;font-size:13px;letter-spacing:.3px;white-space:nowrap;
+}
+tbody td{padding:12px 15px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#fbfcfd}
+tbody tr:hover{background:#f2f9fb}
+td .badge{font-size:11.5px}
+
+/* ---------- competitor card ---------- */
+.competitor{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);overflow:hidden}
+.competitor__head{padding:18px 22px;background:linear-gradient(120deg,var(--navy),var(--navy-2));color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.competitor__head h3{color:#fff;margin:0}
+.competitor__head .url{color:#9fc7da;font-size:13px;font-weight:600}
+.competitor__body{padding:20px 22px}
+.competitor__row{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:9px 0;border-top:1px dashed var(--line)}
+.competitor__row:first-child{border-top:none}
+.competitor__row .k{font-weight:700;color:var(--muted);font-size:13px}
+@media(max-width:560px){.competitor__row{grid-template-columns:1fr;gap:3px}}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.sw{grid-template-columns:1fr}}
+.sw__col{border-radius:var(--radius-sm);padding:14px 16px}
+.sw__col--s{background:var(--green-soft)}
+.sw__col--w{background:var(--red-soft)}
+.sw__col h4{font-size:13.5px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.sw__col--s h4{color:#0d7a4f}
+.sw__col--w h4{color:#c2362c}
+.sw__col ul{margin:0;padding-left:18px;font-size:14px}
+
+/* ---------- bar chart (subscribers) ---------- */
+.bars{display:flex;flex-direction:column;gap:11px;margin-top:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 64px;align-items:center;gap:12px}
+.bar .name{font-weight:700;font-size:13.5px}
+.bar .track{background:#eef2f5;border-radius:999px;height:18px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--navy-3))}
+.bar .val{text-align:right;font-weight:800;font-size:13.5px;color:var(--navy-3);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bar{grid-template-columns:110px 1fr 54px}}
+
+/* ---------- channel architecture flow ---------- */
+.flow{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.flow__row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.flow__node{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 18px;
+  font-weight:700;font-size:14px;min-width:150px;box-shadow:var(--shadow-sm)}
+.flow__node small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:2px}
+.flow__node--core{border-color:var(--teal);background:linear-gradient(0deg,#e8f7f9,#fff);position:relative}
+.flow__arrow{color:var(--teal-dark);font-size:22px;line-height:1}
+
+/* ---------- timeline (0->100) ---------- */
+.timeline{position:relative;margin-top:10px;padding-left:8px}
+.tl-item{position:relative;padding:0 0 26px 40px;border-left:3px solid var(--teal);}
+.tl-item:last-child{border-left-color:transparent}
+.tl-item::before{content:"";position:absolute;left:-12px;top:2px;width:22px;height:22px;border-radius:50%;
+  background:var(--teal);border:4px solid #fff;box-shadow:0 0 0 2px var(--teal)}
+.tl-item__stage{font-family:var(--display);font-weight:700;color:var(--navy-3);font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+.tl-item h3{margin:2px 0 4px}
+.tl-item .when{color:var(--muted);font-weight:600;font-size:13px;margin-bottom:8px}
+
+/* ---------- step pills / numbered ---------- */
+.steps{counter-reset:step;display:flex;flex-direction:column;gap:12px}
+.step{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start;background:#fff;
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 18px;box-shadow:var(--shadow-sm)}
+.step__n{counter-increment:step;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--teal),var(--navy-3));color:#fff;font-family:var(--display);font-weight:800;font-size:18px}
+.step__n::before{content:counter(step)}
+
+/* ---------- principles / chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:600;font-size:14px;box-shadow:var(--shadow-sm)}
+
+/* ---------- next-card grid on index ---------- */
+.navcard{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);transition:.18s;height:100%}
+.navcard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--aqua)}
+.navcard .tag{font-family:var(--display);font-weight:800;color:var(--teal-dark);font-size:13px;letter-spacing:.5px}
+.navcard h3{margin:10px 0 8px;font-size:20px}
+.navcard p{color:var(--muted);font-size:14.5px;margin:0}
+.navcard .go{margin-top:14px;font-weight:800;color:var(--navy-3);font-size:14px;display:inline-flex;gap:6px;align-items:center}
+
+/* ---------- footer ---------- */
+.footer{background:var(--navy);color:#9fc1d4;padding:34px 0;margin-top:10px}
+.footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.footer a{color:#cfe3ee}
+.footer small{color:#7da3ba}
+
+/* ---------- utilities ---------- */
+.muted{color:var(--muted)}
+.center{text-align:center}
+.mt-0{margin-top:0}.mb-0{margin-bottom:0}
+.lead{font-size:18px}
+hr.sep{border:none;border-top:1px solid var(--line);margin:26px 0}
+.pill-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.pill-list li{padding-left:26px;position:relative}
+.pill-list li::before{content:"⚓";position:absolute;left:0;top:0;font-size:13px}
+.note{font-size:13.5px;color:var(--muted);font-style:italic}
+
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html"><span class="dot">⛵</span> Яхтенный чартер · Сейшелы</a>
+    <nav class="nav__links">
+      <a href="index.html">Обзор</a>
+      <a href="01-konkurenty.html">1 · Конкуренты</a>
+      <a href="02-kanaly.html">2 · Каналы связи</a>
+      <a href="03-plan-0-100.html" class="active">3 · План 0→100</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero hero--page">
+  <div class="hero__inner">
+    <span class="hero__eyebrow">⚓ Задача 3 · Рост комьюнити</span>
+    <h1>От 0 до первых 100 человек в комьюнити</h1>
+    <p class="lead">Пошаговый план роста за ~3 месяца — 4 этапа от пустого чата до самокрутящейся системы. Горизонт планирования короткий, рычаги конкретные, бюджет можно держать почти на нуле.</p>
+    <div class="hero__meta">
+      <div><b>~3 мес</b> горизонт</div>
+      <div><b>4 этапа</b> по неделям</div>
+      <div><b>0→100+</b> живых человек</div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <!-- ================= ВВЕДЕНИЕ / ВВОДНЫЕ ================= -->
+  <div class="block">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Вводные плана</div>
+        <h2>Что считаем «комьюнити» и на каком горизонте растём</h2>
+        <p>До старта этапов важно зафиксировать, что именно мы измеряем как успех — и в какие сроки и бюджет укладываемся.</p>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="stat"><div class="num">3 месяца</div><div class="lbl">горизонт роста</div></div>
+        <div class="stat"><div class="num">4 этапа</div><div class="lbl">по неделям, с чек-поинтами</div></div>
+        <div class="stat"><div class="num">0 → 100+</div><div class="lbl">живых вовлечённых человек</div></div>
+        <div class="stat"><div class="num">от 0 ₽</div><div class="lbl">бюджет (труд + контент)</div></div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:18px">
+        <div class="callout callout--key">
+          <div class="ttl">🧭 Что считаем «комьюнити»</div>
+          <p class="mb-0">100 реальных живых людей в Telegram-чате клуба, которые читают, общаются и рассматривают поход — а не «мёртвые» подписчики канала. <b>100 вовлечённых = 1–2 заполненные яхты + сарафан на будущее.</b></p>
+        </div>
+        <div class="callout callout--info">
+          <div class="ttl">⏱ Горизонт и бюджет</div>
+          <p class="mb-0">Горизонт — <b>~3 месяца</b>. Бюджет можно держать почти на нуле (труд + контент), либо ускорить рост за <b>30–80 тыс. ₽</b> на посевы и рекламу.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- ================= 4 ЭТАПА — ТАЙМЛАЙН ================= -->
+  <div class="block">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Дорожная карта</div>
+        <h2>Четыре этапа: Фундамент → Тёплый круг → Охват → UGC и сарафан</h2>
+        <p>Каждый этап — свой главный рычаг, свой срок и свой диапазон людей. У каждого этапа есть чёткий чек-поинт, по которому видно, что можно двигаться дальше.</p>
+      </div>
+
+      <div class="timeline">
+
+        <!-- Этап 0 -->
+        <div class="tl-item">
+          <div class="tl-item__stage">Этап 0 · Фундамент</div>
+          <h3>Фундамент <span class="badge badge--navy">пока 0 человек</span></h3>
+          <div class="when">Неделя 1 · 0 → 15 человек</div>
+          <p>Цель — чтобы было «куда» вести людей.</p>
+          <div class="steps">
+            <div class="step"><div class="step__n"></div><div><h4>Запустить инфраструктуру</h4><p>Запустить TG-канал + TG-чат + бот, Instagram, начать лендинг (детали в файле <a href="02-kanaly.html">02 · Каналы связи</a>).</p></div></div>
+            <div class="step"><div class="step__n"></div><div><h4>Сформулировать оффер в одну фразу</h4><p>«Неделя под парусом по Сейшелам, раз в месяц, в тёплой компании — опыт не нужен».</p></div></div>
+            <div class="step"><div class="step__n"></div><div><h4>Собрать контент-банк</h4><p>Лучшие фото/видео, <b>10 постов</b>, <b>5 reels</b>, <b>3 отзыва</b> (хоть от друзей/прошлых гостей).</p></div></div>
+            <div class="step"><div class="step__n"></div><div><h4>Посадить «костяк» (seed) — 10–15 человек</h4><p>Лично пригласить в чат друзей, знакомых, прошлых клиентов, всех, кто хоть раз говорил «хочу на яхту». Пустой чат не растёт — нужен живой костяк, который будет отвечать и создавать движение.</p></div></div>
+          </div>
+          <div class="callout callout--win">
+            <div class="ttl">✅ Чек-поинт этапа</div>
+            <p class="mb-0">~15 человек в чате, контент готов, есть куда вести трафик.</p>
+          </div>
+        </div>
+
+        <!-- Этап 1 -->
+        <div class="tl-item">
+          <div class="tl-item__stage">Этап 1 · Тёплый круг</div>
+          <h3>Первые 30 человек <span class="badge badge--teal">ручной труд</span></h3>
+          <div class="when">Недели 2–4 · 15 → 30 человек</div>
+          <p>Источники — бесплатные и личные, без рекламы.</p>
+          <div class="steps">
+            <div class="step"><div class="step__n"></div><div><h4>Личные приглашения (главное)</h4><p>Написать персонально <b>50–100 знакомым</b> с приглашением в чат. Конверсия тёплого круга высокая.</p></div></div>
+            <div class="step"><div class="step__n"></div><div><h4>Reels-марафон</h4><p>Выкладывать 1 reels каждые 1–2 дня. Темы «зацепок»: «сколько стоит неделя на яхте на Сейшелах», «а если без опыта?», «5 островов за 7 дней», «что я ел на яхте за неделю». Каждый reels → призыв «подробности в Telegram, ссылка в шапке».</p></div></div>
+            <div class="step"><div class="step__n"></div><div><h4>Сторителлинг основателя</h4><p>В канале и сторис рассказывать свою историю — почему Сейшелы, как пришёл к этому. Личный бренд продаёт лучше «компании».</p></div></div>
+            <div class="step"><div class="step__n"></div><div><h4>Активировать чат</h4><p>Запустить ритуалы (вопрос недели, опросы, «знакомство участников»). Самому быть активным каждый день.</p></div></div>
+            <div class="step"><div class="step__n"></div><div><h4>Партнёрские посевы (бесплатно/бартер)</h4><p>Попроситься в тематические чаты/каналы про яхтинг, путешествия, дауншифтинг, экспатов — рассказать историей, а не рекламой.</p></div></div>
+          </div>
+          <div class="callout callout--win">
+            <div class="ttl">✅ Чек-поинт этапа</div>
+            <p class="mb-0">~30 человек, в чате идёт живое общение, первые заявки/вопросы о датах.</p>
+          </div>
+        </div>
+
+        <!-- Этап 2 -->
+        <div class="tl-item">
+          <div class="tl-item__stage">Этап 2 · Охват</div>
+          <h3>30 → 60 человек <span class="badge badge--amber">посевы и охват</span></h3>
+          <div class="when">Недели 5–8 · 30 → 60 человек</div>
+          <p>Подключаем платные/полу-платные каналы для масштаба.</p>
+          <div class="steps">
+            <div class="step"><div class="step__n"></div><div><h4>Посевы у блогеров (микро-инфлюенсеры)</h4><p>Travel/lifestyle-блогеры <b>5–50К подписчиков</b>. Бартер (бесплатное место/скидка за обзор) или платный пост (<b>3–10 тыс. ₽</b>). 3–5 точечных посевов в целевых аккаунтах дают приток.</p></div></div>
+            <div class="step"><div class="step__n"></div><div>
+              <h4>Таргет / реклама</h4>
+              <ul>
+                <li>Telegram Ads / закупка в каналах про путешествия и яхтинг.</li>
+                <li>Reels продвигать на широкую аудиторию РФ <b>28–45 лет</b> с интересами «путешествия / яхтинг / премиум-отдых».</li>
+                <li>Бюджет старт: <b>20–40 тыс. ₽</b>, считать стоимость подписчика в чат (цель — дешевле <b>100–200 ₽/чел</b>).</li>
+              </ul>
+            </div></div>
+            <div class="step"><div class="step__n"></div><div><h4>Коллаборации</h4><p>Совместные эфиры/посты с яхт-школами, тревел-сообществами, экипировкой — обмен аудиторией.</p></div></div>
+            <div class="step"><div class="step__n"></div><div><h4>Запустить первый поход как инфоповод</h4><p>Даже если едет 4–6 человек — это контент. Снять промо «набираем группу на [месяц]», обратный отсчёт мест.</p></div></div>
+          </div>
+          <div class="callout callout--win">
+            <div class="ttl">✅ Чек-поинт этапа</div>
+            <p class="mb-0">~60 человек, понятна рабочая связка «reels/посев → чат», есть стоимость лида.</p>
+          </div>
+        </div>
+
+        <!-- Этап 3 -->
+        <div class="tl-item">
+          <div class="tl-item__stage">Этап 3 · UGC и сарафан</div>
+          <h3>60 → 100 человек <span class="badge badge--green">самый дешёвый рост</span></h3>
+          <div class="when">Недели 9–12 · 60 → 100+ человек</div>
+          <p>Самый дешёвый рост — за счёт самих участников и первого реального похода.</p>
+          <div class="steps">
+            <div class="step"><div class="step__n"></div><div><h4>Провести первый поход</h4><p>(Или показать прошлый в деталях.) Это переломный момент: появляется настоящий UGC.</p></div></div>
+            <div class="step"><div class="step__n"></div><div><h4>Превратить участников в амбассадоров</h4><p>Каждый по возвращении выкладывает фото/видео и отмечает аккаунт; собрать видео-отзывы. Реальные лица закрывают возражения сильнее любой рекламы.</p></div></div>
+            <div class="step"><div class="step__n"></div><div><h4>Реферальная механика</h4><p>«Приведи друга на поход — скидка/апгрейд каюты». Сарафан в этой нише работает лучше всего.</p></div></div>
+            <div class="step"><div class="step__n"></div><div><h4>Контент с воды на полную</h4><p>Серия reels и YouTube-ролик «как прошёл поход» → новый приток в чат.</p></div></div>
+            <div class="step"><div class="step__n"></div><div><h4>Усилить ритуалы комьюнити</h4><p>Онлайн-созвон «разбор похода», анонс следующих дат, ввести регулярность «раз в месяц» как часть идентичности клуба.</p></div></div>
+          </div>
+          <div class="callout callout--win">
+            <div class="ttl">✅ Чек-поинт этапа</div>
+            <p class="mb-0"><b>100+ живых человек</b>, первый поход проведён, есть UGC и первые рефералы → система начинает крутиться сама.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- ================= СВОДНАЯ ТАБЛИЦА ================= -->
+  <div class="block">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Сводная таблица</div>
+        <h2>Все четыре этапа на одном экране</h2>
+        <p>Срок, диапазон людей, главный рычаг и бюджет по каждому этапу.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Этап</th>
+              <th>Срок</th>
+              <th>Люди</th>
+              <th>Главный рычаг</th>
+              <th>Бюджет</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>0. Фундамент</b></td>
+              <td>Неделя 1</td>
+              <td><span class="badge badge--navy">0 → 15</span></td>
+              <td>Личный seed-костяк + контент-банк</td>
+              <td>~0</td>
+            </tr>
+            <tr>
+              <td><b>1. Тёплый круг</b></td>
+              <td>Недели 2–4</td>
+              <td><span class="badge badge--teal">15 → 30</span></td>
+              <td>Личные приглашения + reels-марафон</td>
+              <td>~0</td>
+            </tr>
+            <tr>
+              <td><b>2. Охват</b></td>
+              <td>Недели 5–8</td>
+              <td><span class="badge badge--amber">30 → 60</span></td>
+              <td>Посевы у блогеров + таргет</td>
+              <td>20–40 тыс. ₽</td>
+            </tr>
+            <tr>
+              <td><b>3. UGC и сарафан</b></td>
+              <td>Недели 9–12</td>
+              <td><span class="badge badge--green">60 → 100+</span></td>
+              <td>Первый поход + рефералы + отзывы</td>
+              <td>10–30 тыс. ₽</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- ================= МЕТРИКИ ================= -->
+  <div class="block block--tight">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Контроль</div>
+        <h2>Что мерить каждую неделю (метрики)</h2>
+        <p>Еженедельный срез, по которому видно, куда лить бюджет и какие темы цепляют.</p>
+      </div>
+
+      <div class="card">
+        <ul class="pill-list">
+          <li>Прирост человек в чате и <b>% активных</b> (кто пишет/реагирует) — важнее общего числа.</li>
+          <li>Стоимость подписчика в чат (по каналам) — куда лить бюджет.</li>
+          <li>Заявки на поход и конверсия «подписчик → заявка → бронь».</li>
+          <li>Охваты/досмотры reels — какие темы цепляют.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- ================= ГЛАВНЫЕ ПРИНЦИПЫ ================= -->
+  <div class="block">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Не слить</div>
+        <h2>Главные принципы (чтобы не слить)</h2>
+        <p>Шесть правил, которые держат рост и отстраивают клуб от конкурентов.</p>
+      </div>
+
+      <div class="callout callout--key">
+        <div class="ttl">🧭 Шесть принципов роста</div>
+        <ol>
+          <li><b>Чат, а не канал.</b> Гнать всех в живой чат и удерживать ритуалами — это и есть комьюнити, которого нет у конкурентов.</li>
+          <li><b>Личный бренд основателя</b> продаёт лучше «фирмы» (проверено на NEREGATTA).</li>
+          <li><b>Нишевость = сила.</b> Везде подчёркивать: «мы про Сейшелы», а не «туры по миру». Это отстройка от Travel Regatta и др.</li>
+          <li><b>UGC — топливо роста.</b> Каждый поход обязан рождать контент и отзывы.</li>
+          <li><b>Без спама в чате.</b> Доверие убивается рекламой партнёрок (ошибка NEREGATTA).</li>
+          <li><b>Регулярность «раз в месяц»</b> превратить в ритуал и часть идентичности клуба.</li>
+        </ol>
+      </div>
+
+      <div class="chips" style="margin-top:18px">
+        <span class="chip">Чат, а не канал</span>
+        <span class="chip">Личный бренд основателя</span>
+        <span class="chip">Нишевость = сила</span>
+        <span class="chip">UGC — топливо роста</span>
+        <span class="chip">Без спама в чате</span>
+        <span class="chip">Регулярность «раз в месяц»</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div>⛵ <b style="color:#fff">Яхтенный чартер по Сейшелам</b><br><small>Стратегия каналов и комьюнити · подготовлено июнь 2026</small></div>
+    <div><small>Цифры по подписчикам — фактические на момент проверки. Где не найдено — помечено честно.</small></div>
+  </div>
+</footer>
+
+</body>
+</html>

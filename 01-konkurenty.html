@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задача 1 · Конкурентный анализ — Яхтенный чартер по Сейшелам</title>
+  <style>
+/* ============================================================
+   Яхтенный чартер по Сейшелам — единая дизайн-система
+   Тема: океан / бирюза / песок (Seychelles)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap');
+
+:root{
+  --navy:#06243d;
+  --navy-2:#0a3357;
+  --navy-3:#0e406b;
+  --teal:#10b6c8;
+  --teal-dark:#0a8a99;
+  --aqua:#5fd3dd;
+  --sand:#f6f1e6;
+  --sand-2:#fdfbf5;
+  --coral:#ff6f5e;
+  --green:#1faa6e;
+  --green-soft:#e6f6ef;
+  --red:#e8554a;
+  --red-soft:#fdecea;
+  --amber:#f0a830;
+  --amber-soft:#fdf2dd;
+  --ink:#12293d;
+  --muted:#5d6f7e;
+  --line:#e4e9ee;
+  --white:#ffffff;
+  --shadow:0 10px 30px rgba(8,40,68,.10);
+  --shadow-sm:0 4px 14px rgba(8,40,68,.08);
+  --radius:18px;
+  --radius-sm:12px;
+  --maxw:1080px;
+  --font:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --display:'Unbounded','Manrope',-apple-system,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--sand);
+  line-height:1.65;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- layout ---------- */
+.container{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{padding:0}
+.block{padding:54px 0}
+.block--tight{padding:34px 0}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(6,36,61,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav__inner{
+  max-width:var(--maxw);margin:0 auto;padding:12px 22px;
+  display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+}
+.nav__brand{
+  font-family:var(--display);font-weight:700;color:#fff;
+  font-size:15px;letter-spacing:.3px;text-decoration:none;
+  display:flex;align-items:center;gap:9px;white-space:nowrap;
+}
+.nav__brand .dot{font-size:18px}
+.nav__links{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.nav__links a{
+  color:#cfe3ee;text-decoration:none;font-weight:600;font-size:13.5px;
+  padding:7px 13px;border-radius:999px;transition:.18s;white-space:nowrap;
+}
+.nav__links a:hover{background:rgba(255,255,255,.10);color:#fff}
+.nav__links a.active{background:var(--teal);color:#03202e}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(1100px 500px at 80% -10%,rgba(95,211,221,.35),transparent 60%),
+    linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 45%,var(--teal-dark) 130%);
+}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='%23f6f1e6' d='M0,40 C240,80 480,0 720,30 C960,60 1200,90 1440,40 L1440,80 L0,80 Z'/%3E%3C/svg%3E") no-repeat center/cover;
+}
+.hero__inner{max-width:var(--maxw);margin:0 auto;padding:70px 22px 96px;position:relative;z-index:2}
+.hero--page .hero__inner{padding:52px 22px 84px}
+.hero__eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  color:#dff3f6;font-weight:700;font-size:12.5px;letter-spacing:.6px;
+  text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:18px;
+}
+.hero h1{
+  font-family:var(--display);font-weight:800;line-height:1.12;
+  font-size:clamp(28px,5vw,52px);letter-spacing:-.5px;margin-bottom:16px;max-width:18ch;
+}
+.hero--page h1{font-size:clamp(26px,4.4vw,42px)}
+.hero p.lead{font-size:clamp(16px,2vw,20px);color:#d2e6f0;max-width:60ch}
+.hero__meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px}
+.hero__meta div{font-size:14px;color:#bcd6e4}
+.hero__meta b{display:block;font-family:var(--display);font-size:22px;color:#fff;font-weight:700}
+
+/* ---------- headings ---------- */
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3vw,30px);letter-spacing:-.3px;margin:0 0 6px}
+h3{font-weight:800;font-size:20px;margin:0 0 6px;letter-spacing:-.2px}
+h4{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.section-head{margin-bottom:26px;max-width:70ch}
+.section-head .kicker{
+  color:var(--teal-dark);font-weight:800;text-transform:uppercase;
+  letter-spacing:1.2px;font-size:12.5px;margin-bottom:8px;
+}
+.section-head p{color:var(--muted);margin-top:6px}
+p{margin:0 0 12px}
+a{color:var(--teal-dark)}
+strong,b{color:var(--ink)}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:7px}
+li::marker{color:var(--teal-dark)}
+
+/* ---------- card ---------- */
+.card{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);
+}
+.card+.card{margin-top:18px}
+.grid{display:grid;gap:18px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+/* ---------- stat ---------- */
+.stat{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:20px;text-align:center;box-shadow:var(--shadow-sm);
+}
+.stat .num{font-family:var(--display);font-size:30px;font-weight:800;color:var(--navy-3);line-height:1}
+.stat .lbl{color:var(--muted);font-size:13.5px;margin-top:8px;font-weight:600}
+
+/* ---------- badges / tags ---------- */
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;
+  padding:4px 11px;border-radius:999px;white-space:nowrap}
+.badge--green{background:var(--green-soft);color:#0d7a4f}
+.badge--red{background:var(--red-soft);color:#c2362c}
+.badge--amber{background:var(--amber-soft);color:#a96f10}
+.badge--teal{background:#e1f6f8;color:var(--teal-dark)}
+.badge--navy{background:#e7eef5;color:var(--navy-3)}
+
+/* ---------- callout ---------- */
+.callout{border-radius:var(--radius-sm);padding:18px 20px;border-left:5px solid;margin:18px 0;
+  background:var(--white);box-shadow:var(--shadow-sm)}
+.callout--win{border-color:var(--green);background:linear-gradient(0deg,var(--green-soft),#fff)}
+.callout--warn{border-color:var(--coral);background:linear-gradient(0deg,var(--red-soft),#fff)}
+.callout--info{border-color:var(--teal);background:linear-gradient(0deg,#e8f7f9,#fff)}
+.callout--key{border-color:var(--amber);background:linear-gradient(0deg,var(--amber-soft),#fff)}
+.callout .ttl{font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14.5px;min-width:560px}
+thead th{
+  background:var(--navy);color:#eaf4f8;text-align:left;font-weight:700;
+  padding:13px 15px;font-size:13px;letter-spacing:.3px;white-space:nowrap;
+}
+tbody td{padding:12px 15px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#fbfcfd}
+tbody tr:hover{background:#f2f9fb}
+td .badge{font-size:11.5px}
+
+/* ---------- competitor card ---------- */
+.competitor{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);overflow:hidden}
+.competitor__head{padding:18px 22px;background:linear-gradient(120deg,var(--navy),var(--navy-2));color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.competitor__head h3{color:#fff;margin:0}
+.competitor__head .url{color:#9fc7da;font-size:13px;font-weight:600}
+.competitor__body{padding:20px 22px}
+.competitor__row{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:9px 0;border-top:1px dashed var(--line)}
+.competitor__row:first-child{border-top:none}
+.competitor__row .k{font-weight:700;color:var(--muted);font-size:13px}
+@media(max-width:560px){.competitor__row{grid-template-columns:1fr;gap:3px}}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.sw{grid-template-columns:1fr}}
+.sw__col{border-radius:var(--radius-sm);padding:14px 16px}
+.sw__col--s{background:var(--green-soft)}
+.sw__col--w{background:var(--red-soft)}
+.sw__col h4{font-size:13.5px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.sw__col--s h4{color:#0d7a4f}
+.sw__col--w h4{color:#c2362c}
+.sw__col ul{margin:0;padding-left:18px;font-size:14px}
+
+/* ---------- bar chart (subscribers) ---------- */
+.bars{display:flex;flex-direction:column;gap:11px;margin-top:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 64px;align-items:center;gap:12px}
+.bar .name{font-weight:700;font-size:13.5px}
+.bar .track{background:#eef2f5;border-radius:999px;height:18px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--navy-3))}
+.bar .val{text-align:right;font-weight:800;font-size:13.5px;color:var(--navy-3);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bar{grid-template-columns:110px 1fr 54px}}
+
+/* ---------- channel architecture flow ---------- */
+.flow{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.flow__row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.flow__node{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 18px;
+  font-weight:700;font-size:14px;min-width:150px;box-shadow:var(--shadow-sm)}
+.flow__node small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:2px}
+.flow__node--core{border-color:var(--teal);background:linear-gradient(0deg,#e8f7f9,#fff);position:relative}
+.flow__arrow{color:var(--teal-dark);font-size:22px;line-height:1}
+
+/* ---------- timeline (0->100) ---------- */
+.timeline{position:relative;margin-top:10px;padding-left:8px}
+.tl-item{position:relative;padding:0 0 26px 40px;border-left:3px solid var(--teal);}
+.tl-item:last-child{border-left-color:transparent}
+.tl-item::before{content:"";position:absolute;left:-12px;top:2px;width:22px;height:22px;border-radius:50%;
+  background:var(--teal);border:4px solid #fff;box-shadow:0 0 0 2px var(--teal)}
+.tl-item__stage{font-family:var(--display);font-weight:700;color:var(--navy-3);font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+.tl-item h3{margin:2px 0 4px}
+.tl-item .when{color:var(--muted);font-weight:600;font-size:13px;margin-bottom:8px}
+
+/* ---------- step pills / numbered ---------- */
+.steps{counter-reset:step;display:flex;flex-direction:column;gap:12px}
+.step{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start;background:#fff;
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 18px;box-shadow:var(--shadow-sm)}
+.step__n{counter-increment:step;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--teal),var(--navy-3));color:#fff;font-family:var(--display);font-weight:800;font-size:18px}
+.step__n::before{content:counter(step)}
+
+/* ---------- principles / chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:600;font-size:14px;box-shadow:var(--shadow-sm)}
+
+/* ---------- next-card grid on index ---------- */
+.navcard{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);transition:.18s;height:100%}
+.navcard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--aqua)}
+.navcard .tag{font-family:var(--display);font-weight:800;color:var(--teal-dark);font-size:13px;letter-spacing:.5px}
+.navcard h3{margin:10px 0 8px;font-size:20px}
+.navcard p{color:var(--muted);font-size:14.5px;margin:0}
+.navcard .go{margin-top:14px;font-weight:800;color:var(--navy-3);font-size:14px;display:inline-flex;gap:6px;align-items:center}
+
+/* ---------- footer ---------- */
+.footer{background:var(--navy);color:#9fc1d4;padding:34px 0;margin-top:10px}
+.footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.footer a{color:#cfe3ee}
+.footer small{color:#7da3ba}
+
+/* ---------- utilities ---------- */
+.muted{color:var(--muted)}
+.center{text-align:center}
+.mt-0{margin-top:0}.mb-0{margin-bottom:0}
+.lead{font-size:18px}
+hr.sep{border:none;border-top:1px solid var(--line);margin:26px 0}
+.pill-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.pill-list li{padding-left:26px;position:relative}
+.pill-list li::before{content:"⚓";position:absolute;left:0;top:0;font-size:13px}
+.note{font-size:13.5px;color:var(--muted);font-style:italic}
+
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html"><span class="dot">⛵</span> Яхтенный чартер · Сейшелы</a>
+    <nav class="nav__links">
+      <a href="index.html">Обзор</a>
+      <a href="01-konkurenty.html" class="active">1 · Конкуренты</a>
+      <a href="02-kanaly.html">2 · Каналы связи</a>
+      <a href="03-plan-0-100.html">3 · План 0→100</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero hero--page">
+  <div class="hero__inner">
+    <div class="eyebrow">ЗАДАЧА 1 · Анализ рынка</div>
+    <h1>Конкуренты и их каналы: кто борется за яхтенный чартер по Сейшелам</h1>
+    <p class="lead">Проект — недельные походы под парусом между островами Сейшел с целью построить комьюнити. Разбор 8 основных игроков и доп. участников рынка: их каналы связи, размер аудитории, контент, цены, сильные и слабые стороны. Главный вывод вперёд: живого комьюнити именно по Сейшелам почти ни у кого нет — это и есть свободная ниша.</p>
+  </div>
+</section>
+
+<main>
+
+  <!-- ============ КРАТКАЯ КАРТА РЫНКА ============ -->
+  <div class="block">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Обзор · июнь 2026</div>
+        <h2>Краткая карта рынка</h2>
+        <p>Проект — яхтенный чартер под парусом по Сейшельским островам, недельные походы между островами, цель — комьюнити. Дата анализа: июнь 2026. Все цифры по подписчикам — на момент проверки; где не нашли, указано «не найдено».</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Компания</th>
+              <th>Telegram</th>
+              <th>Instagram</th>
+              <th>Комьюнити</th>
+              <th>Фокус на Сейшелах</th>
+              <th>Цена (неделя)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Travel Regatta</b></td>
+              <td><span class="badge badge--green">~11 900 · лидер</span></td>
+              <td>~4 300</td>
+              <td>Программа лояльности (витрина)</td>
+              <td><span class="badge badge--red">Нет · десятки стран</span></td>
+              <td>от 99–150 тыс. ₽/чел</td>
+            </tr>
+            <tr>
+              <td><b>Yachting Academy</b></td>
+              <td><span class="badge badge--teal">~3 230</span></td>
+              <td>слабо</td>
+              <td>Школа яхтинга с 2009</td>
+              <td><span class="badge badge--red">Нет · профиль обучение</span></td>
+              <td>220 тыс. ₽ / 8 дней</td>
+            </tr>
+            <tr>
+              <td><b>NEREGATTA</b></td>
+              <td><span class="badge badge--amber">~1 180</span></td>
+              <td>есть</td>
+              <td>Да — «тусовка/музыка»</td>
+              <td><span class="badge badge--red">Нет · много стран</span></td>
+              <td>от 1190 €/судно</td>
+            </tr>
+            <tr>
+              <td><b>Native Travel</b></td>
+              <td>не подтв.</td>
+              <td>~1 240</td>
+              <td>Нет</td>
+              <td><span class="badge badge--red">Нет · премиум-туры</span></td>
+              <td>2600 €/чел</td>
+            </tr>
+            <tr>
+              <td><b>Mi-Komanda</b></td>
+              <td><span class="badge badge--red">~125</span></td>
+              <td>мало</td>
+              <td>Да — офлайн-встречи + чат</td>
+              <td><span class="badge badge--red">Нет · вокруг света</span></td>
+              <td>от 1100 €/судно</td>
+            </tr>
+            <tr>
+              <td><b>SeyClub</b></td>
+              <td><span class="badge badge--red">~101</span></td>
+              <td>нет</td>
+              <td>Нет</td>
+              <td><span class="badge badge--green">Да — узкий спец.</span></td>
+              <td>цены скрыты</td>
+            </tr>
+            <tr>
+              <td><b>Спецпроект Ч</b></td>
+              <td>не найдено</td>
+              <td>не найдено</td>
+              <td>заявлено, без ссылок</td>
+              <td><span class="badge badge--red">Нет · всё подряд</span></td>
+              <td>$505–3690 туры</td>
+            </tr>
+            <tr>
+              <td><b>12 Knots</b></td>
+              <td>не найдено</td>
+              <td>@12knots.en</td>
+              <td>Яхт-клуб</td>
+              <td><span class="badge badge--amber">частично</span></td>
+              <td>от ~$1500–2450/чел</td>
+            </tr>
+            <tr>
+              <td><b>YouTravel.me</b></td>
+              <td>—</td>
+              <td>—</td>
+              <td>агрегатор экспертов</td>
+              <td><span class="badge badge--navy">агрегатор</span></td>
+              <td>зависит от организатора</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ БАР-ЧАРТ TELEGRAM ============ -->
+  <div class="block block--tight">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Наглядно</div>
+        <h2>Размер Telegram-каналов конкурентов</h2>
+        <p>Telegram есть у всех, но разрыв критичен: один лидер (Travel Regatta) и длинный хвост почти нулевых каналов. У большинства Telegram — слабое звено.</p>
+      </div>
+
+      <div class="card">
+        <div class="bars">
+          <div class="bar"><span class="name">Travel Regatta</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">11 900</span></div>
+          <div class="bar"><span class="name">Yachting Academy</span><div class="track"><div class="fill" style="width:27%"></div></div><span class="val">3 230</span></div>
+          <div class="bar"><span class="name">NEREGATTA</span><div class="track"><div class="fill" style="width:10%"></div></div><span class="val">1 180</span></div>
+          <div class="bar"><span class="name">Mi-Komanda</span><div class="track"><div class="fill" style="width:1.1%"></div></div><span class="val">125</span></div>
+          <div class="bar"><span class="name">SeyClub</span><div class="track"><div class="fill" style="width:0.8%"></div></div><span class="val">101</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ КАРТОЧКИ КОНКУРЕНТОВ ============ -->
+  <div class="block">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Разбор по игрокам</div>
+        <h2>8 основных конкурентов</h2>
+        <p>Каждый — с каналами связи, точками комьюнити, контентом, позиционированием/ценами и балансом сильных/слабых сторон.</p>
+      </div>
+
+      <!-- 1. Travel Regatta -->
+      <div class="competitor">
+        <div class="competitor__head">
+          <h3>1 · Travel Regatta</h3>
+          <span class="url"><a href="https://travelregatta.ru" target="_blank" rel="noopener">travelregatta.ru</a></span>
+        </div>
+        <div class="competitor__body">
+          <div class="competitor__row">
+            <span class="k">Каналы связи</span>
+            <div>Сайт; Telegram <a href="https://t.me/travelregatta" target="_blank" rel="noopener">@travelregatta</a> — <b>~11 900 подписчиков</b> (крупнейший на рынке); бот-менеджер @Travel_Regatta_bot; Instagram <a href="https://www.instagram.com/club.regatta/" target="_blank" rel="noopener">@club.regatta</a> — <b>~4 300</b>; VK <a href="https://vk.com/travelregatta" target="_blank" rel="noopener">vk.com/travelregatta</a>; YouTube (user/VenBond); WhatsApp +7 916 775-13-81; MAX. Телефоны +7 495 445-04-07, +7 495 320-90-07. Email sail@travelregatta.ru.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Комьюнити</span>
+            <div>Раздел «Клуб» (программа лояльности), позиционирование «клуб путешественников». Живого чата участников и регулярных офлайн-встреч не выявлено.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Контент</span>
+            <div>Контент-машина — несколько постов в день, медиабиблиотека 6,4К фото / 1,4К видео. Карусели, видео маршрутов, опросы, гайды с ценами и датами, промо-ссылки на бронь.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Позиционирование / цены</span>
+            <div>«Ведущая компания доступного яхтинга в России», IT-платформа поиска яхт (54 страны, 5000 яхт). Сейшелы — от 99–150 тыс. ₽/чел; катамаран Lagoon 620 — 245–255 тыс. ₽. Судовая касса 350 €, авиа не входит.</div>
+          </div>
+          <div class="sw">
+            <div class="sw__col sw__col--s">
+              <h4>Сильные стороны</h4>
+              <ul>
+                <li>Самый большой TG и Instagram на рынке</li>
+                <li>IT-инфраструктура, узнаваемость бренда</li>
+                <li>Ежедневный контент</li>
+                <li>Программа лояльности, широкая география</li>
+              </ul>
+            </div>
+            <div class="sw__col sw__col--w">
+              <h4>Слабые стороны</h4>
+              <ul>
+                <li>Контент «продающе-витринный», а не комьюнити-вовлекающий</li>
+                <li>Нет живого чата участников и офлайн-ритуалов</li>
+                <li>Сейшелы тонут среди десятков направлений — нет нишевой экспертизы</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. NEREGATTA -->
+      <div class="competitor">
+        <div class="competitor__head">
+          <h3>2 · NEREGATTA</h3>
+          <span class="url"><a href="https://neregatta.ru/seychelles" target="_blank" rel="noopener">neregatta.ru/seychelles</a></span>
+        </div>
+        <div class="competitor__body">
+          <div class="competitor__row">
+            <span class="k">Каналы связи</span>
+            <div>Сайт; Telegram <a href="https://t.me/neregatta" target="_blank" rel="noopener">@neregatta</a> — <b>~1 180</b> (есть второй аккаунт @neregatta_travel); Instagram @neregatta / @neregatta_travel; VK; YouTube; Facebook. Личные мессенджеры основателя («Дима Кеп»): <a href="https://t.me/dpapanin" target="_blank" rel="noopener">t.me/dpapanin</a>, WhatsApp +7 921 969-30-68.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Комьюнити</span>
+            <div><b>Позиционируют себя как сообщество</b> — «комьюнити путешественников, любителей музыки и отдыха», идея «яхт-сборов». Сильный личный бренд основателя.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Контент</span>
+            <div>Активный, неформальный, эмоциональный (эмодзи). Репортажи с вечеринок (Хэллоуин, НГ), лайфстайл, промо партнёрок (банки), анонсы выходов в СПб (3 500–6 000 ₽).</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Позиционирование / цены</span>
+            <div>«Sail. Dance. Enjoy» — музыка/вечеринки/тусовка. Сейшелы: яхта 1190 €, катамаран 1390 €, премиум 1950–2150 € (за судно, включая капитана, повара, снаряжение).</div>
+          </div>
+          <div class="sw">
+            <div class="sw__col sw__col--s">
+              <h4>Сильные стороны</h4>
+              <ul>
+                <li>Настоящий community-вайб, эмоциональное позиционирование</li>
+                <li>Сильный личный бренд основателя</li>
+                <li>Дешёвые «пробные» выходы в РФ как воронка</li>
+              </ul>
+            </div>
+            <div class="sw__col sw__col--w">
+              <h4>Слабые стороны</h4>
+              <ul>
+                <li>Небольшой TG/Instagram</li>
+                <li>Распыление по двум аккаунтам</li>
+                <li>Перегруз реферальной рекламой снижает доверие</li>
+                <li>«Тусовочный» формат отсекает спокойную/семейную аудиторию</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. SeyClub -->
+      <div class="competitor">
+        <div class="competitor__head">
+          <h3>3 · SeyClub</h3>
+          <span class="url"><a href="https://seyclub.ru/yachting" target="_blank" rel="noopener">seyclub.ru/yachting</a></span>
+        </div>
+        <div class="competitor__body">
+          <div class="competitor__row">
+            <span class="k">Каналы связи</span>
+            <div>Сайт; Telegram <a href="https://t.me/seyclub_ru" target="_blank" rel="noopener">@seyclub_ru</a> — <b>~101</b> (почти ноль); WhatsApp; телефоны +7 921 314-69-28 и др. Instagram/VK/YouTube не найдены.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Комьюнити</span>
+            <div>Не выявлено.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Контент</span>
+            <div>Слабый, без регулярного вовлекающего контента.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Позиционирование / цены</span>
+            <div><b>Узкий специалист именно по Сейшелам</b> (партнёры — Seychelles Yacht Club, Harbour Master). Публичных цен нет.</div>
+          </div>
+          <div class="sw">
+            <div class="sw__col sw__col--s">
+              <h4>Сильные стороны</h4>
+              <ul>
+                <li>Узкая специализация на одном направлении</li>
+                <li>Местные партнёрства на островах</li>
+              </ul>
+            </div>
+            <div class="sw__col sw__col--w">
+              <h4>Слабые стороны <span class="badge badge--green">главная возможность для нас</span></h4>
+              <ul>
+                <li>Почти нулевой Telegram, нет соцсетей</li>
+                <li>Нет комьюнити, нет публичных цен</li>
+                <li>Присутствие = сайт + телефон</li>
+                <li><b>Самый уязвимый прямой конкурент по нише</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Mi-Komanda -->
+      <div class="competitor">
+        <div class="competitor__head">
+          <h3>4 · Mi-Komanda («МЫ-команда»)</h3>
+          <span class="url"><a href="https://mi-komanda.ru/seychelles" target="_blank" rel="noopener">mi-komanda.ru/seychelles</a></span>
+        </div>
+        <div class="competitor__body">
+          <div class="competitor__row">
+            <span class="k">Каналы связи</span>
+            <div>Сайт; Telegram <a href="https://t.me/I_love_yachting" target="_blank" rel="noopener">@I_love_yachting</a> — <b>~125</b>; бот @iloveyachting_bot; Instagram @i_love_yachting; YouTube; Facebook. WhatsApp +7 967 066-92-05 / +90 535 291-87-93 (тур. номер).</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Комьюнити</span>
+            <div>Есть — <b>клубная встреча в последнюю субботу месяца (офлайн) + чат участников</b>. Позиционируют «Клуб путешественников».</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Контент</span>
+            <div>Слабый по охвату; «авторские круизы с душой», квесты, вечеринки, рыбалка.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Позиционирование / цены</span>
+            <div>12 лет, 365 туров. Сейшелы от 1100 €/неделя (судно) + касса 100 €. Поэтапная оплата.</div>
+          </div>
+          <div class="sw">
+            <div class="sw__col sw__col--s">
+              <h4>Сильные стороны</h4>
+              <ul>
+                <li>Реальный офлайн-ритуал комьюнити (редкость)</li>
+                <li>Длинная история</li>
+                <li>Прозрачная оплата</li>
+              </ul>
+            </div>
+            <div class="sw__col sw__col--w">
+              <h4>Слабые стороны</h4>
+              <ul>
+                <li>Крошечные каналы не соответствуют заявленному «клубу»</li>
+                <li>Устаревший вид (старый YouTube, Facebook)</li>
+                <li>Коммуникация на личных WhatsApp</li>
+                <li>Нет фокуса на Сейшелах</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Native Travel -->
+      <div class="competitor">
+        <div class="competitor__head">
+          <h3>5 · Native Travel</h3>
+          <span class="url"><a href="https://nativetravel.ru/seychelles" target="_blank" rel="noopener">nativetravel.ru/seychelles</a></span>
+        </div>
+        <div class="competitor__body">
+          <div class="competitor__row">
+            <span class="k">Каналы связи</span>
+            <div>Сайт; Telegram <a href="https://t.me/nativetravel" target="_blank" rel="noopener">@nativetravel</a>; Instagram <a href="https://www.instagram.com/nativetravel.me/" target="_blank" rel="noopener">@nativetravel.me</a> — <b>~1 240</b>; VK; Facebook. Email hi@nativetravel.ru.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Комьюнити</span>
+            <div>Явного клуба нет; ставка на «душевность» и малые группы (7–9 чел).</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Контент</span>
+            <div>Активный Instagram (230 публикаций), премиальная подача авторских туров по миру.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Позиционирование / цены</span>
+            <div>Премиум — «не яхтинг, а приключение». Сейшелы: 2600 €/чел на Lagoon 46 (дороже массовых).</div>
+          </div>
+          <div class="sw">
+            <div class="sw__col sw__col--s">
+              <h4>Сильные стороны</h4>
+              <ul>
+                <li>Премиальный бренд и визуал</li>
+                <li>Высокий чек, насыщенная программа</li>
+                <li>Малые группы, репутация</li>
+              </ul>
+            </div>
+            <div class="sw__col sw__col--w">
+              <h4>Слабые стороны</h4>
+              <ul>
+                <li>Сейшелы — одно из многих направлений</li>
+                <li>Нет комьюнити</li>
+                <li>Высокая цена сужает аудиторию</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Yachting Academy -->
+      <div class="competitor">
+        <div class="competitor__head">
+          <h3>6 · Yachting Academy («Парусная Академия»)</h3>
+          <span class="url"><a href="https://travel.yachtingacademy.ru" target="_blank" rel="noopener">travel.yachtingacademy.ru</a></span>
+        </div>
+        <div class="competitor__body">
+          <div class="competitor__row">
+            <span class="k">Каналы связи</span>
+            <div>Сайт; Telegram <a href="https://t.me/yachtingacademy" target="_blank" rel="noopener">@yachtingacademy</a> — <b>~3 230</b>; VK; Rutube; Дзен; Facebook. WhatsApp +7 977 620-55-64.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Комьюнити</span>
+            <div>Закрытого чата по Сейшелам нет, но есть <b>образовательная экосистема</b> — школа с 2009, регаты, дни открытых дверей, выпускники-шкиперы.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Контент</span>
+            <div>Активный (несколько постов/день), 3,17К фото / 1,23К видео. Анонсы событий, регаты, видеорепортажи, курсы.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Позиционирование / цены</span>
+            <div>Уникальный угол — <b>обучение яхтингу + путешествия</b> (IYT-лицензии). Сейшелы: 220 тыс. ₽ / 8 дней.</div>
+          </div>
+          <div class="sw">
+            <div class="sw__col sw__col--s">
+              <h4>Сильные стороны</h4>
+              <ul>
+                <li>Школа даёт постоянный приток лояльной аудитории и доверие</li>
+                <li>Второй по «контентности» TG</li>
+                <li>Диверсификация каналов</li>
+              </ul>
+            </div>
+            <div class="sw__col sw__col--w">
+              <h4>Слабые стороны</h4>
+              <ul>
+                <li>Сейшелы — побочное к обучению</li>
+                <li>Контент в основном про учёбу/регаты в РФ</li>
+                <li>Нет community вокруг экзотических туров</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Спецпроект Ч -->
+      <div class="competitor">
+        <div class="competitor__head">
+          <h3>7 · Спецпроект Ч / Чиптрип</h3>
+          <span class="url"><a href="https://sproject.club" target="_blank" rel="noopener">sproject.club</a></span>
+        </div>
+        <div class="competitor__body">
+          <div class="competitor__row">
+            <span class="k">Каналы связи</span>
+            <div>Сайт; телефоны, email info@sproject.club, адрес СПб. Прямых ссылок на соцсети не найдено.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Комьюнити</span>
+            <div>Заявлено сообщество «Чиптрип», без ссылок и метрик.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Позиционирование / цены</span>
+            <div>Широкий туроператор экспедиций; Сейшелы — один пункт из десятков. Туры $505–3690.</div>
+          </div>
+          <div class="sw">
+            <div class="sw__col sw__col--s">
+              <h4>Сильные стороны</h4>
+              <ul>
+                <li>Широкое комьюнити активных путешественников</li>
+                <li>Финансовые гарантии</li>
+              </ul>
+            </div>
+            <div class="sw__col sw__col--w">
+              <h4>Слабые стороны</h4>
+              <ul>
+                <li>Яхтинг/Сейшелы непрофильны</li>
+                <li>Соцсети не интегрированы</li>
+                <li>Нет специализации — слабый, нецелевой конкурент</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. YouTravel.me -->
+      <div class="competitor">
+        <div class="competitor__head">
+          <h3>8 · YouTravel.me</h3>
+          <span class="url">агрегатор авторских туров</span>
+        </div>
+        <div class="competitor__body">
+          <div class="competitor__row">
+            <span class="k">Суть</span>
+            <div>Маркетплейс (38 000+ туров, 119 стран, 8000+ экспертов), не яхтенный оператор.</div>
+          </div>
+          <div class="competitor__row">
+            <span class="k">Важно</span>
+            <div>Это <b>не прямой конкурент, а канал дистрибуции</b> — берёт комиссию, не даёт прямого контакта с клиентом и не строит ваше комьюнити. Полезен как доп. воронка, но не замена своему бренду и чату.</div>
+          </div>
+          <div class="sw">
+            <div class="sw__col sw__col--s">
+              <h4>Сильные стороны</h4>
+              <ul>
+                <li>Огромный трафик</li>
+                <li>Доверие площадки</li>
+                <li>Готовая инфраструктура бронирования</li>
+              </ul>
+            </div>
+            <div class="sw__col sw__col--w">
+              <h4>Слабые стороны</h4>
+              <ul>
+                <li>Берёт комиссию</li>
+                <li>Не даёт прямого контакта с клиентом</li>
+                <li>Не строит ваше комьюнити</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ДОПОЛНИТЕЛЬНО ============ -->
+  <div class="block block--tight">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Периферия рынка</div>
+        <h2>Дополнительно</h2>
+        <p>Игроки, присутствующие в выдаче по Сейшелам, но не входящие в основную восьмёрку.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>12 Knots</h3>
+          <span class="badge badge--teal">cabin-charter клуб</span>
+          <p>Международный cabin-charter клуб (<a href="https://12knots.ru" target="_blank" rel="noopener">12knots.ru</a>). Сейшелы от ~$1500–2450/чел/неделя. Соцконтент в основном англоязычный (@12knots.en) — слабое русскоязычное присутствие.</p>
+        </div>
+        <div class="card">
+          <h3>32points</h3>
+          <span class="badge badge--navy">в выдаче</span>
+          <p>Присутствует в выдаче по Сейшелам — яхт-туры / экскурсии.</p>
+        </div>
+        <div class="card">
+          <h3>Tripster</h3>
+          <span class="badge badge--navy">в выдаче</span>
+          <p>Присутствует в выдаче по Сейшелам — яхт-туры / экскурсии.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- ============ ОБЩИЕ ВЫВОДЫ: КАНАЛЫ ============ -->
+  <div class="block">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Синтез</div>
+        <h2>Общие выводы по рынку</h2>
+        <p>Какие каналы используют все игроки и где находятся системные слабости.</p>
+      </div>
+
+      <h3>Какие каналы используют все</h3>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="badge badge--green">Telegram</span>
+          <p>Обязателен у всех, но размер критично разный: Travel Regatta ~11,9К (лидер), Yachting Academy ~3,2К, NEREGATTA ~1,2К, остальные мизерные (Mi-Komanda ~125, SeyClub ~101). У большинства TG — слабое звено.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge--teal">Instagram</span>
+          <p>У всех скромный охват (макс ~4,3К у лидера). Никто не доминирует.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge--amber">WhatsApp / личные мессенджеры</span>
+          <p>Почти все завязывают коммуникацию на личный номер основателя. Не масштабируется, выглядит непрофессионально.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge--navy">VK · YouTube / Rutube</span>
+          <p>VK есть у крупных, но активность слабая. YouTube/Rutube заявлены, но в основном мёртвые; видео-контента про Сейшелы почти нет.</p>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <!-- ВОЗМОЖНОСТИ — ЗОЛОТО ПРОЕКТА -->
+      <div class="callout callout--win">
+        <div class="ttl">🏆 Где у конкурентов слабо — наши возможности</div>
+        <ul class="pill-list">
+          <li><b>Живого комьюнити почти ни у кого нет.</b> Пытаются только NEREGATTA (тусовка) и Mi-Komanda (офлайн-встречи), но у обоих крошечные каналы. Ниша «сильное тёплое комьюнити именно по яхтингу на Сейшелах» практически свободна.</li>
+          <li><b>Нет чистой специализации на Сейшелах у крупных.</b> У всех «весь мир», Сейшелы тонут. Единственный узкий спец (SeyClub) — с нулевым присутствием. Можно занять позицию №1 эксперта по Сейшелам.</li>
+          <li><b>Нет активного чата участников</b> с отчётами, знакомствами, обсуждениями. Ключевой пробел — бить сюда.</li>
+          <li><b>Дефицит контента:</b> мало reels/видео-отчётов с самих походов, мало системных отзывов (UGC).</li>
+          <li><b>Зависимость от личных мессенджеров</b> — системный бот-онбординг + клубный чат дадут преимущество.</li>
+          <li><b>Самые уязвимые прямые конкуренты:</b> SeyClub и Mi-Komanda — у них можно забирать аудиторию.</li>
+        </ul>
+      </div>
+
+      <hr class="sep">
+
+      <h3>Типичные цены (Сейшелы, неделя)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Формат</th>
+              <th>Игроки и цены</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge--navy">За судно</span></td>
+              <td>NEREGATTA от 1190 €, Mi-Komanda от 1100 €.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge--teal">За человека (cabin charter)</span></td>
+              <td>12 Knots ~$1500–2450; Travel Regatta от 99–150 тыс. ₽; Yachting Academy 220 тыс. ₽/8 дней.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge--amber">Премиум за человека</span></td>
+              <td>Native Travel 2600 €.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge--red">Сверх цены почти везде</span></td>
+              <td>Судовая касса/стоянки 100–350 €, депозит ~300 €, авиа не входит.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ РЕЗЮМЕ ДЛЯ ПОЗИЦИОНИРОВАНИЯ ============ -->
+  <div class="block block--tight">
+    <div class="container">
+      <div class="callout callout--key">
+        <div class="ttl">🧭 Вывод для позиционирования</div>
+        <p>Рынок фрагментирован, лидер по охвату один (Travel Regatta), но это «магазин туров», а не клуб. Свободная и защищаемая ниша — <b>узкая специализация на Сейшелах + сильное живое русскоязычное комьюнити</b> (активный Telegram-чат участников, регулярные онлайн/офлайн встречи, видео-отчёты и UGC). Именно комьюнити и нишевая экспертиза — главные пробелы конкурентов.</p>
+      </div>
+
+      <div class="chips">
+        <span class="chip">Узкая спец. по Сейшелам</span>
+        <span class="chip">Живое русскоязычное комьюнити</span>
+        <span class="chip">Активный TG-чат участников</span>
+        <span class="chip">Онлайн + офлайн встречи</span>
+        <span class="chip">Видео-отчёты и UGC</span>
+        <span class="chip">Бот-онбординг вместо личных мессенджеров</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div>⛵ <b style="color:#fff">Яхтенный чартер по Сейшелам</b><br><small>Стратегия каналов и комьюнити · подготовлено июнь 2026</small></div>
+    <div><small>Цифры по подписчикам — фактические на момент проверки. Где не найдено — помечено честно.</small></div>
+  </div>
+</footer>
+</body>
+</html>
